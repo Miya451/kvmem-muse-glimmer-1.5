@@ -49,7 +49,7 @@ Use `-MaxConcurrency 2` for two inference slots.
 
 The default model path is `models/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer`. Use `-Model` to specify another path.
 
-Download the default weight from [Hugging Face](https://huggingface.co).
+Download the default weight from [Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS](https://huggingface.co/WaveCut/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-NInfer-all/tree/main).
 
 The server exposes an OpenAI-compatible local API at `http://127.0.0.1:8080/v1`, without authentication by default. Probe it with:
 
@@ -99,9 +99,6 @@ Cold prefill averaged about 1,192 tokens/s. A synthetic shipping log contained 4
 | Concurrent first turns, 77,684 tokens each | 52.9 / 90.9 | Submitted together, each returned its own ID |
 | Concurrent follow-ups, 77,709 tokens each | 65.3 / 69.0 | Each reused 77,682 tokens, first token in 280 / 224 ms respectively |
 | One slot with vision and DFlash2 disabled | 57.1 | Same correct arithmetic answer with several settings changed |
-
-These are single-run measurements. Decode rates include reasoning tokens and exclude prefill time. Concurrent rates are per request. Performance varies with the workload, prefix reuse and VRAM used by other applications. A two-slot startup with a vision limit of 3,072 failed due to insufficient free VRAM, so this run used 1,024.
-
 
 ## License
 

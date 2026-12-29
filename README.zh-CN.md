@@ -43,20 +43,15 @@ PowerShell 使用：
 .\serve.ps1 -MaxConcurrency 1 -AdaptiveDraft -PrefillChunk 512 -RecallInterval 64 -VerifyShared -QueryProbe 16 -QueryCosine 700 -CpuQueryProbe
 ```
 
-另外支持以两个推理槽启动（要求多任务并行处理且追求速度的时候启用，注意开启后默认单路的历史窗口减为总窗口的一半）：
+另外支持以两个推理槽启动（要求多任务并行处理的时候启用，注意开启后默认单路的历史窗口减为总窗口的一半）：
 
 两个推理槽使用 `-MaxConcurrency 2`。
 
 默认模型路径为 `models/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer`。可使用 `-Model` 指定其他路径。
 
-默认模型下载地址：[Hugging Face](https://huggingface.co)。
+默认模型下载地址：[Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS](https://huggingface.co/WaveCut/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-NInfer-all/tree/main)。
 
-服务默认提供 OpenAI 兼容本机 API `http://127.0.0.1:8080/v1`，无鉴权。可这样探测：
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8080/v1/models
-
-```
+服务默认提供 OpenAI 兼容本机 API `http://127.0.0.1:8080/v1`，
 
 ## 窗口缩放
 
@@ -73,7 +68,7 @@ KVMem 磁盘缓存按需创建于 `cache/`。实测配置使用 12.5 GiB 临时�
 
 ## 实测条件
 
-### 2026-12-29 Windows 便携版回归
+### 发布版本kvmem-windows-x64-nvidia-50-muse-glimmer-1.5-portable1.0
 
 在 Windows x64、RTX 5070 Ti 16 GB、32 GB DDR4 和 NVIDIA 621.47 驱动上，使用 `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer`。便携版启用双槽、INT8 KV、主存词表、自适应 DFlash2（最多 7 个草稿 token）和视觉 overlay（上限 1,024）。预填块为 512，温度为 0，推理强度为 `xhigh`。
 
@@ -100,8 +95,6 @@ KVMem 磁盘缓存按需创建于 `cache/`。实测配置使用 12.5 GiB 临时�
 | 双路首次请求，每路 77,684 token | 52.9 / 90.9 | 同时提交，分别答对各自编号 |
 | 双路追问，每路 77,709 token | 65.3 / 69.0 | 各复用 77,682 token，首个输出分别耗时 280 / 224 毫秒 |
 | 单槽关闭视觉和 DFlash2 | 57.1 | 同一算术题仍答对，多个设置同时变化 |
-
-以上是单次测量，解码速度包含思考 token，不含预填充时间。双路数据为各请求的速度。实际表现随任务、缓存命中和桌面显存占用而变化。双槽搭配 3,072 视觉预算曾因显存不足启动失败，本轮使用 1,024。
 
 ## 许可证
 
