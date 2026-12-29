@@ -51,10 +51,10 @@ The default model path is `models/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall
 
 Download the default weight from [Hugging Face](https://huggingface.co).
 
-The server exposes an OpenAI-compatible local API at `http://127.0.0`, without authentication by default. Probe it with:
+The server exposes an OpenAI-compatible local API at `http://127.0.0.1:8080/v1`, without authentication by default. Probe it with:
 
 ```powershell
-Invoke-RestMethod http://127.0.0
+Invoke-RestMethod http://127.0.0.1:8080/v1/models
 ```
 
 ## Window scaling
@@ -72,7 +72,36 @@ The KVMem disk cache is created under `cache/` when needed. The tested configura
 
 ## Tested conditions
 
-Measurements used the `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer` quantized model, INT8 KV quantization, host-memory vocabulary, adaptive DFlash2 (up to 7 draft tokens), vision budget 3,072, `xhigh` reasoning effort, and prefill chunks of 512. Combined decoding speed across 4 turns at 1M context reached 68.14 tokens/s.
+### Windows portable build tested on 2026-12-29
+
+We ran `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer` on Windows x64 with an RTX 5070 Ti 16 GB, 32 GB of DDR4 RAM and NVIDIA driver 621.47. The portable build used two slots, INT8 KV, host-resident embeddings, adaptive DFlash2 (up to 7 draft tokens) and vision overlay with a limit of 1,024 merged tokens. We used 512-token prefill chunks, temperature 0 and `xhigh` reasoning effort.
+
+**At 1M context, the first turn decoded at 64.1 tokens/s and the follow-up at 76.0 tokens/s.** One request was active, so the history window expanded to 128,000 tokens. The first turn processed the entire prompt. The follow-up needed only 39 new prefill tokens.
+
+| Metric | First turn | Follow-up |
+| --- | ---: | ---: |
+| Input tokens | 1,046,528 | 1,046,565 |
+| Reused prefix tokens | 0 | 1,046,526 |
+| Time to first token | About 14 min 38 s | 286 ms |
+| Output tokens including reasoning | 452 | 305 |
+| DFlash2 tokens accepted / proposed | 325 / 528 | 237 / 310 |
+| End-to-end client time | 885.09 s | 4.36 s |
+
+Cold prefill averaged about 1,192 tokens/s. A synthetic shipping log contained 4,184 distractors and three target IDs near tokens 142,000, 615,000 and 807,000. The first turn returned all three IDs in the requested order. The follow-up included the first answer in its history and correctly reversed the order, testing prefix reuse and instruction following. Available system RAM reached a minimum of 11,253 MiB in one-second samples. KVMem reported zero disk I/O errors.
+
+### Other workloads
+
+| Workload | Decode speed (tokens/s) | Result |
+| --- | ---: | --- |
+| Arithmetic / Chinese self-introduction | 138.5 / 102.2 | Correct product of 17 × 19 and fluent Chinese |
+| PNG / JPEG | 135.9 / 133.3 | Correct title, count and relative position for both images |
+| One request, 130,938 tokens | 88.4 | All three IDs in order, prefill about 1,551 tokens/s |
+| Concurrent first turns, 77,684 tokens each | 52.9 / 90.9 | Submitted together, each returned its own ID |
+| Concurrent follow-ups, 77,709 tokens each | 65.3 / 69.0 | Each reused 77,682 tokens, first token in 280 / 224 ms respectively |
+| One slot with vision and DFlash2 disabled | 57.1 | Same correct arithmetic answer with several settings changed |
+
+These are single-run measurements. Decode rates include reasoning tokens and exclude prefill time. Concurrent rates are per request. Performance varies with the workload, prefix reuse and VRAM used by other applications. A two-slot startup with a vision limit of 3,072 failed due to insufficient free VRAM, so this run used 1,024.
+
 
 ## License
 
