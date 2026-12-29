@@ -1,6 +1,6 @@
 # KVMem for Muse Glimmer 1.5
 
-English：[README.md]
+English：[README.md](README.md)
 
 NInfer-all 已支持 Muse。本项目把 KVMem 主存存储接入 Muse Glimmer 1.5 30B 的全局注意力路径，并在 Windows 上使用 RTX 5070 Ti 16 GB 与 32 GB 系统内存运行，逻辑上下文上限为 1,048,576 个 token。项目保留全局 NoPE、INT8 分页 KV、DFlash2 推测解码、视觉 overlay、前缀复用、词法与 Query 刷新，以及随活动请求数缩放的动态窗口。
 
@@ -16,7 +16,7 @@ RTX 5070 Ti 16 GB + DDR4 32 GB 系统内存。其他 GPU 未验证。
 - MSVC 开发环境
 - Ninja、CMake、Python 和 CUDA 13.3，支持 SM120a
 
-依赖详情见 [BUILD.md]。
+依赖详情见 [BUILD.md](BUILD.md)。
 
 ## 构建顺序
 

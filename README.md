@@ -1,6 +1,7 @@
 # KVMem for Muse Glimmer 1.5
 
-中文: [README.zh-CN.md]
+中文: [README.zh-CN.md](README.zh-CN.md)
+
 NInfer-all already supports Muse. This project adds KVMem host-memory storage to the global attention path of Muse Glimmer 1.5 30B, and runs it on Windows with an RTX 5070 Ti 16 GB and 32 GB system RAM at a logical context limit of 1,048,576 tokens. It keeps global NoPE, INT8 paged KV, DFlash2 speculative decoding, vision overlay, prefix reuse, lexical and query refresh, and dynamic windows that scale with the number of active requests.
 
 This is a source release. It does not include binaries, model weights, or DLLs. Build the server first, then start it locally.
@@ -76,4 +77,3 @@ Measurements used the `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS-ninferall-v4.ninfer`
 ## License
 
 The MIT license applies to this project's own independent scripts and documentation. Patches are Apache-2.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for third-party notices. Upstream details are in [upstream.lock.json](upstream.lock.json).
-n).
