@@ -1,0 +1,17 @@
+{
+  "ninfer": {
+    "url": "https://github.com/iamwavecut/ninfer-all.git",
+    "commit": "4c2beb3ad1457c7861f33b0a495f0ad01791f678",
+    "tree": "3a50f4745243aac5a1ca42d5e55ede9ec178cd4b",
+    "patched_tree": "9fdcdea282685aa17eace6e4d4d631077783ccf0"
+  },
+  "kvmem": {
+    "url": "https://github.com/kvmem/kvmem.git",
+    "commit": "9fa00584fc4b5a88975777907935e9252baefabf",
+    "tree": "b72532c78b455090b674387c910828d88388d5f8"
+  },
+  "patch": {
+    "path": "patches/muse-kvmem.patch",
+    "sha256": "591b24a24228fb8c5b5321c152f7c2af16035d5202ded41ff0758edb60dfb8b0"
+  }
+}
